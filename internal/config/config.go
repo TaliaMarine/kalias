@@ -49,12 +49,12 @@ func LoadConfig() error {
 }
 
 func GetConfig() *Config {
-    if currentConfig == nil {
-        currentConfig = &Config{
-            Aliases:           make(map[string]string),
-            SubcommandAliases: make(map[string]map[string]string),
-        }
-    }
+	if currentConfig == nil {
+		currentConfig = &Config{
+			Aliases:           make(map[string]string),
+			SubcommandAliases: make(map[string]map[string]string),
+		}
+	}
 	return currentConfig
 }
 
@@ -65,7 +65,7 @@ func SaveConfig() error {
 	}
 
 	configPath := filepath.Join(home, ".config", "kalias.json")
-	
+
 	// Ensure directory exists
 	configDir := filepath.Dir(configPath)
 	if err := os.MkdirAll(configDir, 0755); err != nil {
@@ -75,7 +75,7 @@ func SaveConfig() error {
 	// Viper's WriteConfigAs has some quirks, and we want to ensure we write exactly our struct structure.
 	// We can update viper's internal state and write, or just dump JSON.
 	// Dumping JSON is safer to ensure schema match.
-	
+
 	data, err := json.MarshalIndent(currentConfig, "", "  ")
 	if err != nil {
 		return err
@@ -92,20 +92,20 @@ func (c *Config) AddAlias(alias, target string) {
 }
 
 func (c *Config) RemoveAlias(alias string) bool {
-    if c.Aliases == nil {
-        return false
-    }
-    if _, ok := c.Aliases[alias]; ok {
-        delete(c.Aliases, alias)
-        return true
-    }
-    return false
+	if c.Aliases == nil {
+		return false
+	}
+	if _, ok := c.Aliases[alias]; ok {
+		delete(c.Aliases, alias)
+		return true
+	}
+	return false
 }
 
 func (c *Config) AddSubcommandAlias(parent, alias, target string) {
-    if c.SubcommandAliases == nil {
-        c.SubcommandAliases = make(map[string]map[string]string)
-    }
+	if c.SubcommandAliases == nil {
+		c.SubcommandAliases = make(map[string]map[string]string)
+	}
 	if c.SubcommandAliases[parent] == nil {
 		c.SubcommandAliases[parent] = make(map[string]string)
 	}
@@ -113,20 +113,20 @@ func (c *Config) AddSubcommandAlias(parent, alias, target string) {
 }
 
 func (c *Config) RemoveSubcommandAlias(parent, alias string) bool {
-    if c.SubcommandAliases == nil {
-        return false
-    }
-    if subMap, ok := c.SubcommandAliases[parent]; ok {
-        if _, ok := subMap[alias]; ok {
-            delete(subMap, alias)
-            // Clean up parent if empty? Spec doesn't say, but good practice.
-            if len(subMap) == 0 {
-                delete(c.SubcommandAliases, parent)
-            }
-            return true
-        }
-    }
-    return false
+	if c.SubcommandAliases == nil {
+		return false
+	}
+	if subMap, ok := c.SubcommandAliases[parent]; ok {
+		if _, ok := subMap[alias]; ok {
+			delete(subMap, alias)
+			// Clean up parent if empty? Spec doesn't say, but good practice.
+			if len(subMap) == 0 {
+				delete(c.SubcommandAliases, parent)
+			}
+			return true
+		}
+	}
+	return false
 }
 
 func (c *Config) GetAlias(alias string) (string, bool) {
@@ -153,9 +153,9 @@ func (c *Config) ResolveAlias(alias string) string {
 }
 
 func (c *Config) HasSubcommandAliases(cmd string) bool {
-    if c.SubcommandAliases == nil {
-        return false
-    }
-    _, ok := c.SubcommandAliases[cmd]
-    return ok
+	if c.SubcommandAliases == nil {
+		return false
+	}
+	_, ok := c.SubcommandAliases[cmd]
+	return ok
 }

@@ -42,14 +42,14 @@ func TestResolveSubcommandAlias(t *testing.T) {
 }
 
 func TestHasSubcommandAliases(t *testing.T) {
-    c := &Config{
+	c := &Config{
 		SubcommandAliases: map[string]map[string]string{
 			"get": {
 				"p": "pod",
 			},
 		},
 	}
-    
-    assert.True(t, c.HasSubcommandAliases("get"))
-    assert.False(t, c.HasSubcommandAliases("describe"))
+
+	assert.True(t, c.HasSubcommandAliases("get"))
+	assert.False(t, c.HasSubcommandAliases("describe"))
 }
