@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/TaliaMarine/kalias/internal/config"
 	"github.com/spf13/cobra"
@@ -40,6 +41,7 @@ func Add(args []string) {
 
 	if err := config.SaveConfig(); err != nil {
 		fmt.Printf("Error saving config: %v\n", err)
+		os.Exit(1)
 	}
 }
 
